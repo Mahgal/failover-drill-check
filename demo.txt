@@ -1,0 +1,19 @@
+failover-drill-check
+Readiness: 65/100
+Status: NOT READY (exit 1)
+
+Checks:
+- FAIL drill_recency (0/25) severity=critical evidence: drills.jsonl:2 date=2026-09-20 age_days=71 > 30 fix: Run a failover drill now; unexercised failover is treated as broken failover.
+- PASS last_drill_result (15/15) evidence: drills.jsonl:2 result=pass date=2026-09-20
+- PASS median_duration (15/15) evidence: config.rto_s=120 median_duration_s=82.5 from drills.jsonl:1,2
+- PASS detection_time (15/15) evidence: config.health_check.interval_s=10 failure_threshold=3 timeout_s=2 detection_time_s=32 config.rto_s=120
+- FAIL dns_ttl (0/10) severity=high evidence: config.dns_ttl_s=3600 fix: Lower the DNS TTL to 300 seconds or less before relying on DNS failover.
+- PASS standby_topology (10/10) evidence: config.primary.region=us-east-1 config.standby.region=us-west-2 config.standby.az=us-west-2a
+- PASS health_check_defined (5/5) evidence: config.health_check.interval_s=10 timeout_s=2 failure_threshold=3
+- PASS peak_coverage (5/5) evidence: drills.jsonl:2 notes mention peak
+
+Findings:
+- [critical] drill_recency: drills.jsonl:2 date=2026-09-20 age_days=71 > 30 Fix: Run a failover drill now; unexercised failover is treated as broken failover.
+- [high] dns_ttl: config.dns_ttl_s=3600 Fix: Lower the DNS TTL to 300 seconds or less before relying on DNS failover.
+
+Input errors: none

@@ -1,0 +1,1 @@
+{"dns_ttl_s":60,"health_check":{"failure_threshold":3,"interval_s":10,"timeout_s":2},"primary":{"az":"us-east-1a","name":"api-primary","region":"us-east-1"},"rto_s":120,"standby":{"az":"us-west-2a","name":"api-standby","region":"us-west-2"}}
